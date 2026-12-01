@@ -13,7 +13,7 @@ export const AuthLayout = ({ children }: { children: ReactNode }) => (
       <div className="mb-6 text-[13px] text-ink-soft">{env.appTitle}</div>
       <div className="text-right">{children}</div>
     </div>
-    <p className="mt-3 text-center text-xs text-white/80">
+    <p className="mt-3 text-center text-sm text-white/80">
       نسخه <bdi dir="ltr">{__APP_VERSION__}</bdi>
     </p>
   </main>
