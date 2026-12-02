@@ -58,9 +58,11 @@ test('main pages work on the backend models (mock) without errors', async ({ pag
   await expect(companyDialog.getByText('abcdefghij….pdf', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ذخیره تغییرات' }).click();
   await expect(page.getByText(/به‌روزرسانی شد/)).toBeVisible();
+  await expect(companyDialog).toBeHidden();
   await editCompany.click();
   await expect(companyDialog.getByText('company_ag….pdf', { exact: true })).toBeVisible();
-  await page.keyboard.press('Escape');
+  await companyDialog.getByRole('button', { name: 'انصراف' }).click();
+  await expect(companyDialog).toBeHidden();
   await pickCompany(page, 'شرکت فناوران پارس');
   await expect(page.getByText('مستندات ثبت‌شده میانگین موجودی')).toBeVisible();
   await expect(page.getByRole('cell', { name: 'نامه-میانگ….pdf' })).toBeVisible();
