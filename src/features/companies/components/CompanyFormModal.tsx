@@ -133,6 +133,7 @@ export const CompanyFormModal = ({ open, companyId, onClose }: CompanyFormModalP
       columns={2}
       loading={isEdit && isFetching}
       initialValues={initialValues}
+      validateInitialValues={isEdit && Boolean(detail)}
       onCancel={onClose}
       onSubmit={submit}
     >
