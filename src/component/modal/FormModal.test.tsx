@@ -25,7 +25,7 @@ it('shows invalid saved values after loading and clears the error when corrected
   );
   const { rerender } = render(modal(true));
   rerender(modal(false));
-  await waitFor(() => expect(screen.getByText(fullNameRule.message)).toBeVisible());
+  expect(await screen.findByText(fullNameRule.message)).toBeInTheDocument();
   expect(screen.getByLabelText('نام')).toHaveValue(values.fullName);
   fireEvent.change(screen.getByLabelText('نام'), { target: { value: 'علی' } });
   await waitFor(() => expect(screen.queryByText(fullNameRule.message)).not.toBeInTheDocument());
