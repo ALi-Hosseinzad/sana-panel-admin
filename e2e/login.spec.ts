@@ -14,8 +14,14 @@ test('OTP replaces the form inside the login frame before entering the panel', a
   await expect(otpStep).toHaveCount(0);
   await expect(page.getByLabel('نام کاربری')).toHaveAttribute('autocomplete', 'off');
   await expect(page.getByLabel('رمز عبور')).toHaveAttribute('autocomplete', 'new-password');
-  await page.getByLabel('نام کاربری').fill('admin');
-  await page.getByLabel('رمز عبور').fill('admin');
+  for (const label of ['نام کاربری', 'رمز عبور']) {
+    const field = page.getByLabel(label);
+    await expect(field).toHaveCSS('direction', 'ltr');
+    await field.pressSequentially('admn');
+    await field.press('ArrowLeft');
+    await field.press('i');
+    await expect(field).toHaveValue('admin');
+  }
   await expect(page.getByRole('img', { name: 'تصویر کپچا' })).toBeVisible();
   await expect
     .poll(() =>
