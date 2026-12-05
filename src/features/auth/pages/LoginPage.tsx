@@ -78,10 +78,7 @@ export const LoginPage = ({ username, onSubmit }: LoginPageProps) => {
           />
         </FormItem>
         <FormItem name="password" label="رمز عبور" required>
-          <PasswordInput
-            autoComplete="new-password"
-            classNames={{ input: '[direction:ltr] text-left placeholder:text-right' }}
-          />
+          <PasswordInput autoComplete="new-password" />
         </FormItem>
         <FormItem name="captchaValue" rules={[captchaRule]} label="کد امنیتی" required>
           <TextInput

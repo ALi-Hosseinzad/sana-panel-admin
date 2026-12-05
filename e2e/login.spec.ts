@@ -138,6 +138,11 @@ test('mandatory password change requires signing in again with the new password'
   const submit = dialog.getByRole('button', { name: 'ثبت رمز جدید' });
   await submit.click();
   await expect(dialog.getByText('رمز عبور جدید الزامی است.', { exact: true })).toBeVisible();
+  await expect(dialog.getByLabel('رمز عبور جدید', { exact: true })).toHaveCSS('direction', 'ltr');
+  await expect(dialog.getByLabel('تکرار رمز عبور جدید', { exact: true })).toHaveCSS(
+    'direction',
+    'ltr',
+  );
   await dialog.getByLabel('رمز عبور جدید', { exact: true }).fill('new-branch-password1');
   await dialog.getByLabel('تکرار رمز عبور جدید', { exact: true }).fill('different-password');
   await submit.click();
